@@ -9,22 +9,43 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: "#f0f4ff",
-          100: "#dde6ff",
-          200: "#c3d1ff",
-          300: "#9db2ff",
-          400: "#7088ff",
-          500: "#4f62ff",
-          600: "#3a3ef5",
-          700: "#2f2ed8",
-          800: "#2828ae",
-          900: "#272889",
-          950: "#191751",
+        charcoal: "#121212",
+        ink: "#0a0a0a",
+        amber: {
+          DEFAULT: "#FF5722",
+          glow: "#ff7a4d",
         },
+        patina: "#5c7a6e",
+        bone: "#e8e4dc",
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
+      },
+      keyframes: {
+        "pulse-glow": {
+          "0%, 100%": {
+            transform: "scale(1)",
+            boxShadow: "0 0 0 0 rgba(255, 87, 34, 0.6)",
+          },
+          "50%": {
+            transform: "scale(1.06)",
+            boxShadow: "0 0 18px 4px rgba(255, 87, 34, 0.35)",
+          },
+        },
+        "reveal-delayed": {
+          "0%": { opacity: "0", transform: "translateY(16px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "elastic-pop": {
+          "0%": { transform: "scale(0)" },
+          "100%": { transform: "scale(1)" },
+        },
+      },
+      animation: {
+        "pulse-glow": "pulse-glow 1.6s ease-in-out infinite",
+        "reveal-delayed": "reveal-delayed 0.7s ease-out 0.5s both",
+        "elastic-pop": "elastic-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both",
       },
     },
   },
